@@ -4,6 +4,19 @@ import { useUpdateUser } from '@/entities/user/model/useUpdateUser';
 import { useDeleteUser } from '@/entities/user/model/useDeleteUser';
 import { User, UpdateUserDto } from '@/shared/types/user';
 import { UserForm } from '@/shared/ui/UserForm';
+import styled from 'styled-components';
+
+const FooterContainer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 30px;
+`;
+
+const RightActions = styled.div`
+  display: flex;
+  gap: 8px;
+`;
 
 interface EditUserModalProps {
   open: boolean;
@@ -85,34 +98,40 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
       open={open}
       onCancel={handleCancel}
       maskClosable={!isLoading}
-      footer={[
-        <Button
-          key="delete"
-          danger
-          type="primary"
-          onClick={handleDelete}
-          loading={deleteUserMutation.isPending}
-          disabled={updateUserMutation.isPending}
-        >
-          Удалить
-        </Button>,
-        <Button
-          key="cancel"
-          onClick={handleCancel}
-          disabled={isLoading}
-        >
-          Отмена
-        </Button>,
-        <Button
-          key="save"
-          type="primary"
-          onClick={handleSubmit}
-          loading={updateUserMutation.isPending}
-          disabled={deleteUserMutation.isPending}
-        >
-          Сохранить
-        </Button>,
-      ]}
+      footer={
+        <FooterContainer>
+          <div>
+            <Button
+              key="delete"
+              type="primary"
+              onClick={handleDelete}
+              loading={deleteUserMutation.isPending}
+              disabled={updateUserMutation.isPending}
+            >
+              Удалить
+            </Button>
+          </div>
+          <RightActions>
+            <Button
+              key="save"
+              type="primary"
+              onClick={handleSubmit}
+              loading={updateUserMutation.isPending}
+              disabled={deleteUserMutation.isPending}
+            >
+              Сохранить
+            </Button>
+            <Button
+              key="cancel"
+              type="primary"
+              onClick={handleCancel}
+              disabled={isLoading}
+            >
+              Отмена
+            </Button>
+          </RightActions>
+        </FooterContainer>
+      }
     >
       <UserForm form={form} showIdField={true} />
     </Modal>

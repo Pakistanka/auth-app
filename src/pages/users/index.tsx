@@ -7,7 +7,7 @@ import { LogoutButton } from '@/features/user-management/ui/LogoutButton';
 import { CreateUserButton } from '@/features/user-management/ui/CreateUserButton';
 import { CreateUserModal } from '@/features/user-management/ui/CreateUserModal';
 import { EditUserModal } from '@/features/user-management/ui/EditUserModal';
-import { UsersPageContainer } from './ui/UsersPageContainer';
+import { UsersPageContainer, UsersListArea, ActionsBar } from './ui/UsersPageContainer';
 
 export const UsersPage: React.FC = () => {
   const {
@@ -22,8 +22,8 @@ export const UsersPage: React.FC = () => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   // Объединяем все страницы в один массив пользователей
-  const users = useMemo(() => {
-    return data?.pages.flatMap((page) => page) || [];
+  const users = useMemo<User[]>(() => {
+    return (data?.pages.flatMap((page) => page as User[]) as User[]) || [];
   }, [data]);
 
   const handleUserClick = (user: User) => {
@@ -52,16 +52,22 @@ export const UsersPage: React.FC = () => {
   return (
     <UsersPageContainer>
       <LogoutButton />
+
       {users.length > 0 && (
-        <UserList
-          users={users}
-          onUserClick={handleUserClick}
-          onLoadMore={handleLoadMore}
-          hasMore={hasNextPage}
-          isLoadingMore={isFetchingNextPage}
-        />
+        <UsersListArea>
+          <UserList
+            users={users}
+            onUserClick={handleUserClick}
+            onLoadMore={handleLoadMore}
+            hasMore={hasNextPage}
+            isLoadingMore={isFetchingNextPage}
+          />
+        </UsersListArea>
       )}
-      <CreateUserButton onClick={handleCreateClick} />
+
+      <ActionsBar>
+        <CreateUserButton onClick={handleCreateClick} />
+      </ActionsBar>
       <CreateUserModal
         open={isCreateModalOpen}
         onCancel={() => setIsCreateModalOpen(false)}

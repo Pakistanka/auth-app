@@ -14,4 +14,8 @@ export const LoginContainer = styled.div`
     font-size: 24px;
     font-weight: 600;
   }
+ 
+  .ant-form-vertical .ant-form-item {
+    margin-bottom: 24px;
+  }
 `;
