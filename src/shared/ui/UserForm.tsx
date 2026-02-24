@@ -28,23 +28,24 @@ export const UserForm: React.FC<UserFormProps> = ({
   return (
     <Form form={form} layout="vertical" initialValues={initialValues}>
       {showIdField && (
-        <Form.Item label="id" name="id">
+        <Form.Item label={<span style={{ fontWeight: 600 }}>id</span>} name="id">
           <Input disabled />
         </Form.Item>
       )}
       <Form.Item
-        label="Имя"
+        label={<span style={{ fontWeight: 600 }}>Имя</span>}
         name="name"
         rules={[{ required: true, message: 'Введите имя' }]}
+        required={false}
       >
-        <Input placeholder="Имя" />
+        <Input />
       </Form.Item>
       <Form.Item
-        label="Ссылка на аватарку"
+        label={<span style={{ fontWeight: 600 }}>Ссылка на аватарку</span>}
         name="avatar"
         rules={[{ validator: validateUrl }]}
       >
-        <Input placeholder="Ссылка на аватарку" />
+        <Input />
       </Form.Item>
     </Form>
   );

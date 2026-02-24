@@ -27,13 +27,9 @@ export const CreateUserModal: React.FC<CreateUserModalProps> = ({
       });
       onCancel();
     } catch (error: any) {
-      // Ошибки валидации формы обрабатываются автоматически Ant Design Form
-      // Ошибки API обрабатываются в хуке useCreateUser через onError
       if (error?.errorFields) {
-        // Это ошибка валидации формы - Ant Design Form покажет её автоматически
         return;
       }
-      // Если это не ошибка валидации, но запрос не прошел - ошибка уже обработана в хуке
     }
   };
 
@@ -52,19 +48,20 @@ export const CreateUserModal: React.FC<CreateUserModalProps> = ({
       maskClosable={!createUserMutation.isPending}
       footer={[
         <Button
-          key="cancel"
-          onClick={handleCancel}
-          disabled={createUserMutation.isPending}
-        >
-          Отмена
-        </Button>,
-        <Button
           key="create"
           type="primary"
           onClick={handleSubmit}
           loading={createUserMutation.isPending}
         >
           Создать
+        </Button>,
+        <Button
+          key="cancel"
+          type="primary"
+          onClick={handleCancel}
+          disabled={createUserMutation.isPending}
+        >
+          Отмена
         </Button>,
       ]}
     >

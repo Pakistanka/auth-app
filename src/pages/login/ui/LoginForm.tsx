@@ -25,17 +25,17 @@ export const LoginForm: React.FC = () => {
         autoComplete="off"
       >
         <Form.Item
-          label="Логин"
           name="login"
           rules={[{ required: true, message: 'Введите логин' }]}
+          required={false}
         >
           <Input placeholder="Логин" />
         </Form.Item>
 
         <Form.Item
-          label="Пароль"
           name="password"
           rules={[{ required: true, message: 'Введите пароль' }]}
+          required={false}
         >
           <Input.Password placeholder="Пароль" />
         </Form.Item>
